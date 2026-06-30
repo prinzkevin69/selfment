@@ -3,882 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interaktive Demo für den Stress-Check von Thierry Ball.">
-  <title>Stress-Check | Thierry Ball · Selfment®</title>
-  <style>
-    :root {
-      --paper: #f4f3ef;
-      --white: #ffffff;
-      --ink: #242426;
-      --muted: #6a6a6d;
-      --line: #d9d8d3;
-      --cyan: #42bfd0;
-      --cyan-dark: #16899a;
-      --cyan-soft: #dff4f6;
-      --danger-soft: #f3e9e5;
-      --radius: 2px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-
-    .page {
-      width: min(1440px, 100%);
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .topbar {
-      min-height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 0 10px 22px;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .logo {
-      display: inline-flex;
-      flex-direction: column;
-      color: var(--ink);
-      text-decoration: none;
-      line-height: 1;
-    }
-
-    .logo-main {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 900;
-      letter-spacing: -0.075em;
-      text-transform: uppercase;
-    }
-
-    .dot { color: var(--cyan); }
-
-    .logo-sub {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .demo-note {
-      max-width: 260px;
-      text-align: right;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      line-height: 1.35;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
-      min-height: calc(100vh - 135px);
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .content {
-      padding: clamp(42px, 7vw, 104px) clamp(18px, 6vw, 88px) clamp(42px, 7vw, 96px) 10px;
-      display: flex;
-      align-items: center;
-    }
-
-    .content-inner {
-      width: min(850px, 100%);
-    }
-
-    .visual {
-      position: relative;
-      min-height: 670px;
-      overflow: hidden;
-      padding: 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .visual::before,
-    .visual::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .visual::before {
-      width: 420px;
-      height: 420px;
-      right: -190px;
-      top: -150px;
-      border: 74px solid rgba(66, 191, 208, 0.8);
-    }
-
-    .visual::after {
-      width: 290px;
-      height: 290px;
-      left: -180px;
-      bottom: -155px;
-      border: 56px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .visual-top,
-    .visual-bottom { position: relative; z-index: 1; }
-
-    .visual-kicker,
-    .eyebrow {
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    .visual-kicker { color: var(--cyan); }
-
-    .visual-words {
-      margin: 52px 0;
-      font-size: clamp(2.7rem, 5vw, 5.3rem);
-      font-weight: 900;
-      line-height: 0.9;
-      letter-spacing: -0.075em;
-      text-transform: uppercase;
-    }
-
-    .visual-words span { display: block; }
-    .visual-words span:nth-child(2) { color: var(--cyan); }
-
-    .visual-bottom {
-      max-width: 420px;
-      color: rgba(255,255,255,0.72);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .visual-bottom strong {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--white);
-      font-size: 1.12rem;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-      color: var(--cyan-dark);
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--cyan);
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-
-    h1 {
-      max-width: 950px;
-      margin-bottom: 28px;
-      font-size: clamp(3rem, 7vw, 7rem);
-      line-height: 0.91;
-      letter-spacing: -0.075em;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      max-width: 920px;
-      margin-bottom: 22px;
-      font-size: clamp(2.2rem, 5vw, 4.7rem);
-      line-height: 0.97;
-      letter-spacing: -0.06em;
-    }
-
-    h3 {
-      margin-bottom: 8px;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .lead {
-      max-width: 740px;
-      margin-bottom: 32px;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-      line-height: 1.65;
-    }
-
-    .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 26px;
-      margin: 0 0 38px;
-      padding: 22px 0;
-      list-style: none;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .facts li::before {
-      content: "•";
-      margin-right: 9px;
-      color: var(--cyan);
-    }
-
-    .primary,
-    .secondary,
-    .answer,
-    .choice {
-      border-radius: var(--radius);
-      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
-    }
-
-    .primary {
-      min-height: 58px;
-      padding: 0 28px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--white);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .primary:hover { transform: translateY(-2px); background: var(--cyan-dark); border-color: var(--cyan-dark); }
-
-    .secondary {
-      min-height: 48px;
-      padding: 0 18px;
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .secondary:hover { background: var(--white); }
-
-    .progress-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 44px;
-    }
-
-    .progress-track {
-      height: 4px;
-      overflow: hidden;
-      background: var(--line);
-    }
-
-    .progress-bar {
-      width: 20%;
-      height: 100%;
-      background: var(--cyan);
-      transition: width 280ms ease;
-    }
-
-    .counter {
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .answers {
-      display: grid;
-      gap: 10px;
-      margin-top: 30px;
-    }
-
-    .answer {
-      width: 100%;
-      min-height: 64px;
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 16px;
-      align-items: center;
-      padding: 12px 18px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.45);
-      color: var(--ink);
-      text-align: left;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .answer::before {
-      content: attr(data-letter);
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      background: var(--ink);
-      color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 900;
-    }
-
-    .answer:hover,
-    .answer:focus-visible {
-      transform: translateX(4px);
-      border-color: var(--ink);
-      background: var(--white);
-      outline: none;
-    }
-
-    .quiz-nav {
-      margin-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .delivery-choices {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 28px 0;
-    }
-
-    .choice {
-      padding: 20px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.5);
-      text-align: left;
-    }
-
-    .choice.active {
-      border-color: var(--ink);
-      background: var(--white);
-      box-shadow: inset 5px 0 0 var(--cyan);
-    }
-
-    .choice strong {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .choice span {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin-top: 22px;
-    }
-
-    .field { display: grid; gap: 7px; }
-    .field.full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 0.75rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"] {
-      width: 100%;
-      min-height: 54px;
-      padding: 0 14px;
-      border: 1px solid var(--line);
-      border-radius: 0;
-      background: var(--white);
-      color: var(--ink);
-      outline: none;
-    }
-
-    input:focus { border-color: var(--cyan-dark); box-shadow: inset 4px 0 0 var(--cyan); }
-
-    .consent {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.76rem;
-      line-height: 1.5;
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 600;
-    }
-
-    .consent input { margin-top: 3px; }
-
-    .form-note,
-    .tiny {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 0.76rem;
-      line-height: 1.55;
-    }
-
-    .result-tag {
-      margin-bottom: 14px;
-      color: var(--cyan-dark);
-      font-size: 0.74rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .mail-confirmation {
-      margin-bottom: 26px;
-      padding: 14px 16px;
-      border-left: 5px solid var(--cyan);
-      background: var(--cyan-soft);
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      margin: 30px 0;
-    }
-
-    .result-box {
-      min-height: 190px;
-      padding: 22px;
-      border-right: 1px solid var(--line);
-    }
-
-    .result-box:last-child { border-right: 0; }
-
-    .result-box p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hidden { display: none !important; }
-    .fade { animation: fade 260ms ease both; }
-
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .visual { min-height: 430px; order: -1; }
-      .content { padding: 54px 8px; }
-    }
-
-    @media (max-width: 640px) {
-      .page { padding: 12px; }
-      .topbar { min-height: 72px; padding: 0 0 14px; }
-      .demo-note { max-width: 140px; font-size: 0.62rem; }
-      .logo-main { font-size: 1.7rem; }
-      .logo-sub { font-size: 0.62rem; }
-      .visual { min-height: 330px; padding: 24px 20px; }
-      .visual-words { margin: 32px 0; font-size: 3.15rem; }
-      .content { padding: 42px 2px 54px; }
-      h1 { font-size: clamp(3rem, 15vw, 4.8rem); }
-      h2 { font-size: clamp(2.15rem, 11vw, 3.4rem); }
-      .facts { display: grid; gap: 10px; }
-      .primary { width: 100%; }
-      .delivery-choices, .form-grid, .result-grid { grid-template-columns: 1fr; }
-      .field.full, .consent { grid-column: auto; }
-      .result-box { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-      .result-box:last-child { border-bottom: 0; }
-      .progress-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 34px; }
-      .counter { grid-row: 1; }
-      .answer { grid-template-columns: 36px 1fr; padding: 12px; }
-      .result-actions { display: grid; }
-    }
-  </style>
+  <meta name="description" content="Der kostenlose Burnout-Selbstcheck für Geschäftsführer von Thierry Ball.">
+  <title>Burnout-Selbstcheck für Geschäftsführer | Thierry Ball</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <a class="logo" href="#" aria-label="Thierry Ball Selfment">
-        <span class="logo-main">Thierry<span class="dot">.</span>Ball</span>
-        <span class="logo-sub">Der Selfment®-Coach</span>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://www.thierry-ball.de" aria-label="Thierry Ball Startseite">
+        <img class="brand-logo" src="https://onecdn.io/media/f170fc40-8985-4dcf-9948-8b0999ee547d/md2x" alt="Thierry Ball – Der Selfment Coach">
       </a>
-      <div class="demo-note">Interaktive Demo · keine echte Datenübertragung</div>
-    </header>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="https://www.thierry-ball.de/about">Über Thierry Ball</a>
+        <a href="https://www.thierry-ball.de/selfment">Das ist Selfment!</a>
+        <a href="https://www.thierry-ball.de/seminare">Seminare</a>
+        <a href="https://www.thierry-ball.de/publikationen">Publikationen</a>
+        <a class="nav-cta" href="https://www.thierry-ball.de">Selfment starten?!</a>
+      </nav>
+    </div>
+    <div class="demo-strip">Demo-Version · Kontaktdaten werden noch nicht versendet</div>
+  </header>
 
-    <div class="layout">
-      <section class="content" aria-live="polite">
-        <div class="content-inner">
-          <div id="start-screen" class="fade">
-            <div class="eyebrow">5 Fragen · circa 2 Minuten</div>
-            <h1>Wie lange kannst du dieses Tempo noch halten?</h1>
-            <p class="lead">Der Stress-Check zeigt dir, welche alltäglichen Muster dich dauerhaft Energie kosten – und wo du ansetzen kannst, bevor Dauerbelastung zum echten Problem wird.</p>
-            <ul class="facts">
-              <li>Keine medizinische Diagnose</li>
-              <li>Sofortige Auswertung</li>
-              <li>Für Geschäftsführer und Führungskräfte</li>
-            </ul>
-            <button id="start-button" class="primary" type="button">Stress-Check starten</button>
-          </div>
+  <main class="page-shell">
+    <section id="hero-screen" class="hero fade">
+      <div class="hero-copy">
+        <div class="kicker">Kostenloser Selbstcheck für Geschäftsführer</div>
+        <h1>Wie nah bist du als Geschäftsführer am <span class="accent">Burnout?</span></h1>
+        <p class="lead">Fünf ehrliche Fragen zeigen dir, ob du gerade einfach viel leistest – oder längst Warnsignale ignorierst, die du ernst nehmen solltest.</p>
+        <ul class="quick-points">
+          <li>Nur 2 Minuten</li>
+          <li>Direkte persönliche Auswertung</li>
+          <li>Keine medizinische Diagnose</li>
+        </ul>
+        <button id="start-button" class="primary" type="button">Jetzt Selbstcheck starten</button>
+      </div>
 
-          <div id="quiz-screen" class="hidden">
-            <div class="progress-row">
-              <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
-              <div id="counter" class="counter">Frage 1 von 5</div>
-            </div>
-            <div id="question-wrap" class="fade">
-              <div class="eyebrow">Stress unter Kontrolle?</div>
-              <h2 id="question-title"></h2>
-              <div id="answers" class="answers"></div>
-            </div>
-            <div class="quiz-nav">
-              <button id="back-button" class="secondary" type="button">Zurück</button>
-            </div>
-          </div>
-
-          <div id="gate-screen" class="hidden fade">
-            <div class="eyebrow">Deine Auswertung ist fertig</div>
-            <h2>Ergebnis sofort sehen und per Mail erhalten.</h2>
-            <p class="lead">Trage deine Daten ein. Wir zeigen dein Stressprofil direkt auf dieser Seite und senden dir die Auswertung zusätzlich per E-Mail.</p>
-
-            <div class="delivery-choices" role="group" aria-label="Art der Auswertung">
-              <button id="email-choice" class="choice active" type="button" data-mode="email">
-                <strong>Nur meine Auswertung</strong>
-                <span>Ergebnis sofort sehen und zusätzlich per E-Mail erhalten.</span>
-              </button>
-              <button id="personal-choice" class="choice" type="button" data-mode="personal">
-                <strong>Mit persönlicher Einordnung</strong>
-                <span>Thierry oder sein Team darf mich zusätzlich unverbindlich kontaktieren.</span>
-              </button>
-            </div>
-
-            <form id="lead-form">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="name">Vor- und Nachname</label>
-                  <input id="name" name="name" type="text" autocomplete="name" required>
-                </div>
-                <div class="field">
-                  <label for="email">E-Mail-Adresse</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required>
-                </div>
-                <div id="phone-field" class="field full">
-                  <label id="phone-label" for="phone">Telefonnummer · optional</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel">
-                </div>
-                <label class="consent">
-                  <input id="consent" type="checkbox" required>
-                  <span id="consent-text">Ich möchte meine persönliche Auswertung erhalten und stimme der Verarbeitung meiner Angaben zu diesem Zweck zu.</span>
-                </label>
-                <button id="submit-button" class="primary field full" type="submit">Auswertung freischalten</button>
-              </div>
-            </form>
-            <p class="form-note"><strong>Demo:</strong> Es wird aktuell keine E-Mail verschickt. Die Angaben bleiben nur lokal in deinem Browser gespeichert. Bitte keine echten sensiblen Daten verwenden.</p>
-          </div>
-
-          <div id="result-screen" class="hidden fade">
-            <div class="result-tag">Dein persönliches Stressprofil</div>
-            <div id="mail-confirmation" class="mail-confirmation"></div>
-            <h2 id="result-title"></h2>
-            <p id="result-intro" class="lead"></p>
-            <div class="result-grid">
-              <article class="result-box">
-                <h3>Was dich stark macht</h3>
-                <p id="result-strength"></p>
-              </article>
-              <article class="result-box">
-                <h3>Dein Warnsignal</h3>
-                <p id="result-warning"></p>
-              </article>
-              <article class="result-box">
-                <h3>Dein nächster Schritt</h3>
-                <p id="result-step"></p>
-              </article>
-            </div>
-            <div class="result-actions">
-              <button id="contact-button" class="primary" type="button">Mit Thierry persönlich einordnen</button>
-              <button id="restart-button" class="secondary" type="button">Test neu starten</button>
-            </div>
-            <p class="tiny">Der Check ersetzt keine ärztliche oder psychotherapeutische Diagnose oder Behandlung. Bei starken oder anhaltenden Beschwerden sollte professionelle medizinische Hilfe in Anspruch genommen werden.</p>
-          </div>
-        </div>
-      </section>
-
-      <aside class="visual" aria-label="Selfment Leitgedanken">
+      <aside class="hero-visual">
         <div class="visual-top">
-          <div class="visual-kicker">Selfment®</div>
-          <div class="visual-words">
-            <span>Raus aus</span>
-            <span>dem Autopilot.</span>
-            <span>Bei dir bleiben.</span>
+          <div class="visual-small">Selfment® Stress-Check</div>
+          <div class="visual-message">
+            Funktionierst du noch –
+            <strong>oder lebst du schon auf Reserve?</strong>
           </div>
         </div>
         <div class="visual-bottom">
-          <strong>Stress entsteht nicht nur durch das Außen.</strong>
-          Bewusstheit schafft Abstand zwischen Reiz und Reaktion – und damit wieder echten Handlungsspielraum.
+          <strong>Dauerstress sieht von außen oft nach Erfolg aus.</strong>
+          Der Check macht sichtbar, welche Muster aktuell Energie ziehen und wo dein größter Hebel liegt.
         </div>
       </aside>
-    </div>
+    </section>
+
+    <section id="flow-screen" class="quiz-section hidden">
+      <div class="quiz-card">
+        <div id="quiz-screen">
+          <div class="progress-row">
+            <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+            <div id="counter" class="counter">Frage 1 von 5</div>
+          </div>
+          <div id="question-wrap" class="fade">
+            <div class="kicker">Burnout-Selbstcheck</div>
+            <h2 id="question-title"></h2>
+            <div id="answers" class="answers"></div>
+          </div>
+          <div class="quiz-nav">
+            <button id="back-button" class="secondary" type="button">Zurück</button>
+          </div>
+        </div>
+
+        <div id="gate-screen" class="hidden fade">
+          <div class="kicker">Deine Auswertung ist fertig</div>
+          <h2>Wohin dürfen wir dein Ergebnis schicken?</h2>
+          <p class="lead">Du siehst dein Stressprofil sofort auf dieser Seite und erhältst die Auswertung zusätzlich per E-Mail.</p>
+
+          <div class="delivery-choices" role="group" aria-label="Art der Auswertung">
+            <button id="email-choice" class="choice active" type="button" data-mode="email">
+              <strong>Nur meine Auswertung</strong>
+              <span>Ergebnis sofort sehen und per E-Mail erhalten. Telefonnummer ist optional.</span>
+            </button>
+            <button id="personal-choice" class="choice" type="button" data-mode="personal">
+              <strong>Thierry soll mir helfen</strong>
+              <span>Zusätzlich unverbindliche persönliche Einordnung durch Thierry oder sein Team.</span>
+            </button>
+          </div>
+
+          <form id="lead-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Vor- und Nachname</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">E-Mail-Adresse</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field full">
+                <label id="phone-label" for="phone">Telefonnummer · optional</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <label class="consent">
+                <input id="consent" type="checkbox" required>
+                <span id="consent-text">Ich möchte meine Auswertung erhalten und stimme der Verarbeitung meiner Angaben zu diesem Zweck zu.</span>
+              </label>
+              <button class="primary field full" type="submit">Auswertung freischalten</button>
+            </div>
+          </form>
+          <p class="form-note"><strong>Demo-Hinweis:</strong> Es wird aktuell keine echte E-Mail verschickt. Die Angaben werden in dieser Demo weder gespeichert noch versendet.</p>
+        </div>
+
+        <div id="result-screen" class="hidden fade">
+          <div class="kicker">Dein persönliches Stressprofil</div>
+          <div id="mail-confirmation" class="mail-confirmation"></div>
+          <h2 id="result-title"></h2>
+          <p id="result-intro" class="lead"></p>
+          <div class="result-grid">
+            <article class="result-box">
+              <h3>Was dich stark macht</h3>
+              <p id="result-strength"></p>
+            </article>
+            <article class="result-box">
+              <h3>Dein Warnsignal</h3>
+              <p id="result-warning"></p>
+            </article>
+            <article class="result-box">
+              <h3>Dein nächster Schritt</h3>
+              <p id="result-step"></p>
+            </article>
+          </div>
+          <div class="result-actions">
+            <button id="contact-button" class="primary" type="button">Mit Thierry persönlich einordnen</button>
+            <button id="restart-button" class="secondary" type="button">Test neu starten</button>
+          </div>
+          <p class="tiny">Dieser Selbstcheck ersetzt keine ärztliche oder psychotherapeutische Diagnose oder Behandlung. Bei starken oder anhaltenden Beschwerden sollte professionelle medizinische Hilfe in Anspruch genommen werden.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const questions = [
-      {
-        title: "Wie gut gelingt es dir, nach Feierabend gedanklich wirklich von der Arbeit wegzukommen?",
-        answers: [
-          ["Fast gar nicht – die Themen laufen im Kopf weiter.", 0],
-          ["Nur, wenn nichts Dringendes offen ist.", 1],
-          ["Meistens, aber in intensiven Phasen wird es schwierig.", 2],
-          ["In der Regel gut – ich kann bewusst abschalten.", 3]
-        ]
-      },
-      {
-        title: "Ein ungeplantes Problem landet mitten in einem vollen Arbeitstag bei dir. Was passiert meistens?",
-        answers: [
-          ["Ich löse es selbst und schiebe alles andere nach hinten.", 0],
-          ["Ich versuche parallel weiterzumachen und werde hektischer.", 1],
-          ["Ich priorisiere neu und hole gezielt Unterstützung.", 2],
-          ["Ich prüfe zuerst, ob es überhaupt meine Aufgabe ist.", 3]
-        ]
-      },
-      {
-        title: "Wie oft verschiebst du Pausen oder Erholung, weil vorher noch etwas erledigt werden muss?",
-        answers: [
-          ["Eigentlich fast immer.", 0],
-          ["Mehrmals pro Woche.", 1],
-          ["Nur in echten Ausnahmen.", 2],
-          ["Selten – Erholung hat einen festen Platz.", 3]
-        ]
-      },
-      {
-        title: "Wie leicht fällt es dir, Verantwortung wirklich abzugeben, ohne anschließend alles zu kontrollieren?",
-        answers: [
-          ["Sehr schwer – am Ende mache ich vieles lieber selbst.", 0],
-          ["Ich delegiere, kontrolliere aber eng nach.", 1],
-          ["Bei klaren Aufgaben funktioniert es gut.", 2],
-          ["Gut – Erwartungen und Entscheidungsräume sind geklärt.", 3]
-        ]
-      },
-      {
-        title: "Welcher Satz trifft deinen aktuellen Arbeitsmodus am ehesten?",
-        answers: [
-          ["Ich funktioniere – aber merke, dass die Reserven kleiner werden.", 0],
-          ["Ich halte viel aus, brauche danach aber lange, um runterzukommen.", 1],
-          ["Es ist fordernd, aber ich erkenne meine Grenzen meistens rechtzeitig.", 2],
-          ["Ich kann Leistung und Erholung bewusst steuern.", 3]
-        ]
-      }
-    ];
-
-    const profiles = {
-      pressure: {
-        title: "Du läufst im Dauerfeuer-Modus.",
-        intro: "Du hältst viel aus, übernimmst schnell Verantwortung und funktionierst auch dann weiter, wenn die Belastung längst hoch ist. Genau diese Stärke kann zum Risiko werden, wenn Erholung regelmäßig auf später verschoben wird.",
-        strength: "Du bist belastbar, entscheidungsfähig und übernimmst Verantwortung, wenn andere Orientierung brauchen.",
-        warning: "Du gewöhnst dich möglicherweise an einen Stresspegel, der langfristig nicht als Normalzustand gedacht ist.",
-        step: "Definiere für die kommenden sieben Tage eine feste Grenze, die nicht verhandelbar ist – etwa ein klares Arbeitsende oder eine Aufgabe, die bewusst nicht bei dir bleibt."
-      },
-      tension: {
-        title: "Du bist im angespannten Leistungsmodus.",
-        intro: "Du kannst Belastung grundsätzlich steuern, gerätst in intensiven Phasen aber schnell zurück in Kontrolle, Reaktion und Aufschub von Erholung. Dein größter Hebel liegt nicht in noch mehr Disziplin, sondern in früherem Gegensteuern.",
-        strength: "Du reflektierst deinen Arbeitsmodus und erkennst bereits, dass Leistungsfähigkeit klare Grenzen und Prioritäten braucht.",
-        warning: "Du reagierst häufig erst dann, wenn der Druck bereits deutlich spürbar ist, statt Belastung früher zu regulieren.",
-        step: "Wähle ein persönliches Frühwarnsignal – etwa hektisches Multitasking oder ständiges Kontrollieren – und lege vorher fest, welche konkrete Reaktion darauf folgt."
-      },
-      stable: {
-        title: "Du führst dich überwiegend stabil durch Druckphasen.",
-        intro: "Du kannst priorisieren, Abstand herstellen und Verantwortung abgeben. Das schützt deine Energie. Entscheidend ist, diese Selbstführung auch dann stabil zu halten, wenn mehrere Belastungen gleichzeitig auftreten.",
-        strength: "Du trennst Dringlichkeit von echter Verantwortung und schaffst bewusst Raum zwischen äußerem Druck und deiner Reaktion.",
-        warning: "Auch ein stabiler Modus kann kippen, wenn Ausnahmen über längere Zeit zur neuen Normalität werden.",
-        step: "Notiere dir, welche zwei Gewohnheiten deine Stabilität aktuell am stärksten schützen, und blocke sie genauso verbindlich wie einen wichtigen Geschäftstermin."
-      }
-    };
-
-    const screens = {
-      start: document.getElementById("start-screen"),
-      quiz: document.getElementById("quiz-screen"),
-      gate: document.getElementById("gate-screen"),
-      result: document.getElementById("result-screen")
-    };
-
-    const questionTitle = document.getElementById("question-title");
-    const answersWrap = document.getElementById("answers");
-    const progressBar = document.getElementById("progress-bar");
-    const counter = document.getElementById("counter");
-    const backButton = document.getElementById("back-button");
-    const phone = document.getElementById("phone");
-    const phoneLabel = document.getElementById("phone-label");
-    const consentText = document.getElementById("consent-text");
-
-    let currentQuestion = 0;
-    let selectedAnswers = [];
-    let deliveryMode = "email";
-
-    function showScreen(name) {
-      Object.entries(screens).forEach(([key, node]) => node.classList.toggle("hidden", key !== name));
-      const active = screens[name];
-      active.classList.remove("fade");
-      void active.offsetWidth;
-      active.classList.add("fade");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderQuestion() {
-      const question = questions[currentQuestion];
-      questionTitle.textContent = question.title;
-      counter.textContent = `Frage ${currentQuestion + 1} von ${questions.length}`;
-      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-      backButton.style.visibility = currentQuestion === 0 ? "hidden" : "visible";
-      answersWrap.innerHTML = "";
-
-      question.answers.forEach(([text, score], index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "answer";
-        button.dataset.letter = String.fromCharCode(65 + index);
-        button.textContent = text;
-        button.addEventListener("click", () => selectAnswer(score, text));
-        answersWrap.appendChild(button);
-      });
-
-      const wrap = document.getElementById("question-wrap");
-      wrap.classList.remove("fade");
-      void wrap.offsetWidth;
-      wrap.classList.add("fade");
-    }
-
-    function selectAnswer(score, text) {
-      selectedAnswers[currentQuestion] = { score, text };
-      if (currentQuestion < questions.length - 1) {
-        currentQuestion += 1;
-        renderQuestion();
-      } else {
-        showScreen("gate");
-      }
-    }
-
-    function setDeliveryMode(mode) {
-      deliveryMode = mode;
-      document.querySelectorAll(".choice").forEach(button => {
-        button.classList.toggle("active", button.dataset.mode === mode);
-      });
-
-      const personal = mode === "personal";
-      phone.required = personal;
-      phoneLabel.textContent = personal ? "Telefonnummer" : "Telefonnummer · optional";
-      consentText.textContent = personal
-        ? "Ich möchte meine Auswertung erhalten und bin damit einverstanden, dass Thierry Ball oder sein Team mich zur unverbindlichen Einordnung telefonisch kontaktiert."
-        : "Ich möchte meine persönliche Auswertung erhalten und stimme der Verarbeitung meiner Angaben zu diesem Zweck zu.";
-    }
-
-    function calculateProfile() {
-      const score = selectedAnswers.reduce((sum, answer) => sum + (answer?.score ?? 0), 0);
-      if (score <= 5) return { key: "pressure", score };
-      if (score <= 10) return { key: "tension", score };
-      return { key: "stable", score };
-    }
-
-    function renderResult(profileKey, email) {
-      const profile = profiles[profileKey];
-      document.getElementById("result-title").textContent = profile.title;
-      document.getElementById("result-intro").textContent = profile.intro;
-      document.getElementById("result-strength").textContent = profile.strength;
-      document.getElementById("result-warning").textContent = profile.warning;
-      document.getElementById("result-step").textContent = profile.step;
-      document.getElementById("mail-confirmation").textContent = deliveryMode === "personal"
-        ? `Demo: Die Auswertung würde jetzt an ${email} gesendet. Thierry oder sein Team dürfte dich zusätzlich zur Einordnung kontaktieren.`
-        : `Demo: Die Auswertung würde jetzt an ${email} gesendet. Dein Ergebnis siehst du zusätzlich sofort hier.`;
-      showScreen("result");
-    }
-
-    document.getElementById("start-button").addEventListener("click", () => {
-      currentQuestion = 0;
-      selectedAnswers = [];
-      showScreen("quiz");
-      renderQuestion();
-    });
-
-    backButton.addEventListener("click", () => {
-      if (currentQuestion > 0) {
-        currentQuestion -= 1;
-        renderQuestion();
-      }
-    });
-
-    document.getElementById("email-choice").addEventListener("click", () => setDeliveryMode("email"));
-    document.getElementById("personal-choice").addEventListener("click", () => setDeliveryMode("personal"));
-
-    document.getElementById("lead-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const formData = new FormData(event.currentTarget);
-      const result = calculateProfile();
-      const demoRecord = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        phone: formData.get("phone"),
-        deliveryMode,
-        profile: result.key,
-        score: result.score,
-        answers: selectedAnswers,
-        createdAt: new Date().toISOString()
-      };
-      localStorage.setItem("selfmentStressDemoLead", JSON.stringify(demoRecord));
-      renderResult(result.key, String(formData.get("email")));
-    });
-
-    document.getElementById("restart-button").addEventListener("click", () => {
-      localStorage.removeItem("selfmentStressDemoLead");
-      document.getElementById("lead-form").reset();
-      setDeliveryMode("email");
-      currentQuestion = 0;
-      selectedAnswers = [];
-      showScreen("start");
-    });
-
-    document.getElementById("contact-button").addEventListener("click", () => {
-      alert("Demo: Hier würde später Thierrys Terminbuchung oder eine persönliche Kontaktanfrage geöffnet werden.");
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
