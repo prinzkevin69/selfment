@@ -1,13 +1,14 @@
-# Selfment – Führungsdruck-Check
+# Selfment – Stress-Check
 
 Interaktive, vollständig statische Demo für einen Meta-Ads-Quiz-Funnel von Thierry Ball.
 
 ## Was die Demo kann
 
-- 7 mehrstufige Fragen
+- 5 mehrstufige Fragen zu Stressmustern im Arbeitsalltag
 - Fortschrittsanzeige
-- Lead-Gate mit Name, E-Mail und Telefonnummer
-- 3 automatisch berechnete Führungsprofile
+- Lead-Gate mit Name, E-Mail und optionaler beziehungsweise verpflichtender Telefonnummer
+- Auswahl zwischen reiner E-Mail-Auswertung und persönlicher Einordnung
+- 3 automatisch berechnete Stressprofile
 - Responsive Darstellung für Smartphone und Desktop
 - Funktioniert ohne Server und ohne externe Bibliotheken
 
@@ -22,20 +23,24 @@ Alternativ im Terminal:
 ```bash
 git clone https://github.com/prinzkevin69/selfment.git
 cd selfment
-open index.html
+python3 -m http.server 8000
 ```
 
-Unter Windows kann statt `open index.html` einfach die Datei im Explorer geöffnet werden.
+Anschließend im Browser öffnen:
+
+```text
+http://localhost:8000
+```
 
 ## Wichtig zur Datenerfassung
 
-Dies ist nur ein Prototyp. Formulareingaben werden ausschließlich im `localStorage` des verwendeten Browsers gespeichert und nicht an Thierry Ball oder ein CRM übertragen. Für den Livebetrieb wird später ein Formular-Backend benötigt, zum Beispiel Onepage Forms, Make, Zapier, Formspree oder ein eigenes API-Endpoint.
+Dies ist nur ein Prototyp. Formulareingaben werden ausschließlich im `localStorage` des verwendeten Browsers gespeichert und nicht an Thierry Ball oder ein CRM übertragen. Es wird noch keine echte Auswertungs-E-Mail versendet.
+
+Für den Livebetrieb wird später ein Formular-Backend benötigt, zum Beispiel Onepage Forms, Make, Zapier, Formspree oder ein eigenes API-Endpoint.
 
 Bitte in der öffentlich zugänglichen Demo keine echten sensiblen Kontaktdaten eingeben.
 
 ## GitHub Pages veröffentlichen
-
-Das Repository ist für eine Veröffentlichung über GitHub Pages vorbereitet:
 
 1. Repository auf GitHub öffnen.
 2. `Settings` → `Pages` öffnen.
