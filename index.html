@@ -3,466 +3,536 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interaktive Offline-Demo für den Führungsdruck-Check von Thierry Ball.">
-  <title>Führungsdruck-Check | Selfment</title>
+  <meta name="description" content="Interaktive Demo für den Stress-Check von Thierry Ball.">
+  <title>Stress-Check | Thierry Ball · Selfment®</title>
   <style>
     :root {
-      --bg: #f3f6f8;
-      --surface: #ffffff;
-      --text: #10263a;
-      --muted: #5f7180;
-      --line: #dce5eb;
-      --accent: #0f7491;
-      --accent-dark: #09566d;
-      --soft: #e8f5f8;
-      --success: #146b4a;
-      --shadow: 0 24px 70px rgba(16, 38, 58, 0.12);
-      --radius: 24px;
+      --paper: #f4f3ef;
+      --white: #ffffff;
+      --ink: #242426;
+      --muted: #6a6a6d;
+      --line: #d9d8d3;
+      --cyan: #42bfd0;
+      --cyan-dark: #16899a;
+      --cyan-soft: #dff4f6;
+      --danger-soft: #f3e9e5;
+      --radius: 2px;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 0%, rgba(15, 116, 145, 0.10), transparent 32rem),
-        radial-gradient(circle at 95% 100%, rgba(16, 38, 58, 0.08), transparent 34rem),
-        var(--bg);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input { font: inherit; }
     button { cursor: pointer; }
 
     .page {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1440px, 100%);
       margin: 0 auto;
-      padding: 28px 0 48px;
+      padding: 24px;
     }
 
     .topbar {
+      min-height: 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 42px;
+      gap: 24px;
+      padding: 0 10px 22px;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .logo-main {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    .dot { color: var(--cyan); }
+
+    .logo-sub {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      color: white;
-      background: linear-gradient(135deg, var(--text), var(--accent));
-      box-shadow: 0 10px 24px rgba(15, 116, 145, 0.22);
-    }
-
-    .demo-badge {
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .demo-note {
+      max-width: 260px;
+      text-align: right;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.76);
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .shell {
+    .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-      gap: 28px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
+      min-height: calc(100vh - 135px);
+      border-bottom: 1px solid var(--ink);
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(220, 229, 235, 0.95);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    .content {
+      padding: clamp(42px, 7vw, 104px) clamp(18px, 6vw, 88px) clamp(42px, 7vw, 96px) 10px;
+      display: flex;
+      align-items: center;
     }
 
-    .main-card {
-      padding: clamp(28px, 5vw, 58px);
-      min-height: 640px;
+    .content-inner {
+      width: min(850px, 100%);
+    }
+
+    .visual {
+      position: relative;
+      min-height: 670px;
+      overflow: hidden;
+      padding: 38px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
+      background: var(--ink);
+      color: var(--white);
     }
 
-    .side-card {
-      padding: 32px;
-      background: linear-gradient(155deg, #10263a 0%, #12364d 60%, #0f7491 140%);
-      color: white;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .side-card::after {
+    .visual::before,
+    .visual::after {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
-      right: -110px;
-      bottom: -95px;
       border-radius: 50%;
-      border: 42px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .visual::before {
+      width: 420px;
+      height: 420px;
+      right: -190px;
+      top: -150px;
+      border: 74px solid rgba(66, 191, 208, 0.8);
+    }
+
+    .visual::after {
+      width: 290px;
+      height: 290px;
+      left: -180px;
+      bottom: -155px;
+      border: 56px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .visual-top,
+    .visual-bottom { position: relative; z-index: 1; }
+
+    .visual-kicker,
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .visual-kicker { color: var(--cyan); }
+
+    .visual-words {
+      margin: 52px 0;
+      font-size: clamp(2.7rem, 5vw, 5.3rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    .visual-words span { display: block; }
+    .visual-words span:nth-child(2) { color: var(--cyan); }
+
+    .visual-bottom {
+      max-width: 420px;
+      color: rgba(255,255,255,0.72);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .visual-bottom strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--white);
+      font-size: 1.12rem;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      width: fit-content;
-      margin-bottom: 18px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      color: var(--accent-dark);
-      background: var(--soft);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--cyan-dark);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
     }
 
     h1, h2, h3, p { margin-top: 0; }
 
     h1 {
-      margin-bottom: 20px;
-      font-size: clamp(2.35rem, 6vw, 4.9rem);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
-      max-width: 880px;
+      max-width: 950px;
+      margin-bottom: 28px;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 0.91;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
     }
 
     h2 {
-      margin-bottom: 16px;
-      font-size: clamp(1.75rem, 4vw, 3rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      max-width: 920px;
+      margin-bottom: 22px;
+      font-size: clamp(2.2rem, 5vw, 4.7rem);
+      line-height: 0.97;
+      letter-spacing: -0.06em;
     }
 
     h3 {
-      margin-bottom: 10px;
-      font-size: 1.1rem;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .lead {
-      max-width: 700px;
-      margin-bottom: 28px;
+      max-width: 740px;
+      margin-bottom: 32px;
       color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
       line-height: 1.65;
     }
 
-    .benefits {
+    .facts {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
-      margin: 0 0 34px;
-      padding: 0;
+      gap: 12px 26px;
+      margin: 0 0 38px;
+      padding: 22px 0;
       list-style: none;
-      color: var(--muted);
-      font-weight: 650;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    .benefits li::before {
-      content: "✓";
-      margin-right: 8px;
-      color: var(--accent);
-      font-weight: 900;
+    .facts li::before {
+      content: "•";
+      margin-right: 9px;
+      color: var(--cyan);
     }
 
     .primary,
     .secondary,
-    .answer {
-      border: 0;
-      border-radius: 14px;
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+    .answer,
+    .choice {
+      border-radius: var(--radius);
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
     }
 
     .primary {
-      width: fit-content;
-      min-height: 54px;
-      padding: 0 24px;
-      color: white;
-      background: var(--accent);
-      box-shadow: 0 14px 30px rgba(15, 116, 145, 0.25);
-      font-weight: 800;
+      min-height: 58px;
+      padding: 0 28px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .primary:hover { transform: translateY(-2px); background: var(--accent-dark); }
+    .primary:hover { transform: translateY(-2px); background: var(--cyan-dark); border-color: var(--cyan-dark); }
 
     .secondary {
       min-height: 48px;
       padding: 0 18px;
-      color: var(--text);
+      border: 1px solid var(--ink);
       background: transparent;
-      border: 1px solid var(--line);
-      font-weight: 750;
-    }
-
-    .secondary:hover { border-color: var(--accent); }
-
-    .side-kicker {
-      color: rgba(255, 255, 255, 0.68);
-      font-size: 0.78rem;
+      color: var(--ink);
       font-weight: 800;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .side-title {
-      margin: 12px 0 14px;
-      font-size: clamp(1.75rem, 3vw, 2.55rem);
-      line-height: 1.06;
-      letter-spacing: -0.04em;
-    }
+    .secondary:hover { background: var(--white); }
 
-    .side-copy {
-      color: rgba(255, 255, 255, 0.72);
-      line-height: 1.65;
-    }
-
-    .proof {
-      display: grid;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .proof-item {
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .proof-item strong {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 1.35rem;
-    }
-
-    .proof-item span { color: rgba(255, 255, 255, 0.65); }
-
-    .quiz-head {
+    .progress-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 18px;
       align-items: center;
-      margin-bottom: 30px;
+      margin-bottom: 44px;
     }
 
     .progress-track {
-      height: 9px;
+      height: 4px;
       overflow: hidden;
-      border-radius: 999px;
-      background: #e8eef2;
+      background: var(--line);
     }
 
     .progress-bar {
-      width: 14%;
+      width: 20%;
       height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), #33a7bc);
-      transition: width 300ms ease;
+      background: var(--cyan);
+      transition: width 280ms ease;
     }
 
     .counter {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .answers {
       display: grid;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 10px;
+      margin-top: 30px;
     }
 
     .answer {
       width: 100%;
-      padding: 17px 18px;
-      display: flex;
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
       align-items: center;
-      gap: 14px;
-      text-align: left;
-      color: var(--text);
-      background: #fff;
+      padding: 12px 18px;
       border: 1px solid var(--line);
+      background: rgba(255,255,255,0.45);
+      color: var(--ink);
+      text-align: left;
       font-weight: 700;
       line-height: 1.4;
     }
 
     .answer::before {
       content: attr(data-letter);
-      flex: 0 0 34px;
       width: 34px;
       height: 34px;
       display: grid;
       place-items: center;
-      border-radius: 10px;
-      color: var(--accent-dark);
-      background: var(--soft);
-      font-size: 0.82rem;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
       font-weight: 900;
     }
 
     .answer:hover,
     .answer:focus-visible {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-      box-shadow: 0 10px 26px rgba(16, 38, 58, 0.08);
+      transform: translateX(4px);
+      border-color: var(--ink);
+      background: var(--white);
       outline: none;
     }
 
     .quiz-nav {
+      margin-top: 24px;
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 26px;
     }
 
-    .hidden { display: none !important; }
+    .delivery-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .choice {
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.5);
+      text-align: left;
+    }
+
+    .choice.active {
+      border-color: var(--ink);
+      background: var(--white);
+      box-shadow: inset 5px 0 0 var(--cyan);
+    }
+
+    .choice strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .choice span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     .field { display: grid; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
 
     label {
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     input[type="text"],
     input[type="email"],
     input[type="tel"] {
       width: 100%;
-      min-height: 52px;
-      padding: 0 15px;
-      color: var(--text);
-      background: white;
+      min-height: 54px;
+      padding: 0 14px;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--ink);
       outline: none;
     }
 
-    input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(15, 116, 145, 0.10); }
+    input:focus { border-color: var(--cyan-dark); box-shadow: inset 4px 0 0 var(--cyan); }
 
     .consent {
+      grid-column: 1 / -1;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      grid-column: 1 / -1;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       line-height: 1.5;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 600;
     }
 
     .consent input { margin-top: 3px; }
 
-    .form-note {
-      margin-top: 16px;
+    .form-note,
+    .tiny {
+      margin-top: 18px;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .result-tag {
+      margin-bottom: 14px;
+      color: var(--cyan-dark);
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .mail-confirmation {
+      margin-bottom: 26px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--cyan);
+      background: var(--cyan-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
       line-height: 1.5;
     }
 
-    .result-label {
-      margin-bottom: 10px;
-      color: var(--accent);
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 0.78rem;
-    }
-
-    .result-boxes {
+    .result-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 26px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      margin: 30px 0;
     }
 
     .result-box {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fbfcfd;
+      min-height: 190px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
     }
+
+    .result-box:last-child { border-right: 0; }
 
     .result-box p {
       margin-bottom: 0;
       color: var(--muted);
+      font-size: 0.9rem;
       line-height: 1.55;
-      font-size: 0.92rem;
     }
 
     .result-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 26px;
     }
 
-    .tiny {
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
+    .hidden { display: none !important; }
+    .fade { animation: fade 260ms ease both; }
 
-    .fade-in { animation: fadeIn 320ms ease both; }
-
-    @keyframes fadeIn {
+    @keyframes fade {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 860px) {
-      .shell { grid-template-columns: 1fr; }
-      .side-card { order: -1; }
-      .main-card { min-height: auto; }
-      .proof { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .visual { min-height: 430px; order: -1; }
+      .content { padding: 54px 8px; }
     }
 
-    @media (max-width: 620px) {
-      .page { width: min(100% - 20px, 1120px); padding-top: 14px; }
-      .topbar { margin-bottom: 18px; }
-      .brand { font-size: 0.88rem; }
-      .demo-badge { font-size: 0.7rem; }
-      .main-card, .side-card { padding: 24px 20px; border-radius: 20px; }
-      .shell { gap: 14px; }
-      h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
-      .benefits { display: grid; }
+    @media (max-width: 640px) {
+      .page { padding: 12px; }
+      .topbar { min-height: 72px; padding: 0 0 14px; }
+      .demo-note { max-width: 140px; font-size: 0.62rem; }
+      .logo-main { font-size: 1.7rem; }
+      .logo-sub { font-size: 0.62rem; }
+      .visual { min-height: 330px; padding: 24px 20px; }
+      .visual-words { margin: 32px 0; font-size: 3.15rem; }
+      .content { padding: 42px 2px 54px; }
+      h1 { font-size: clamp(3rem, 15vw, 4.8rem); }
+      h2 { font-size: clamp(2.15rem, 11vw, 3.4rem); }
+      .facts { display: grid; gap: 10px; }
       .primary { width: 100%; }
-      .proof { grid-template-columns: 1fr; }
-      .form-grid, .result-boxes { grid-template-columns: 1fr; }
+      .delivery-choices, .form-grid, .result-grid { grid-template-columns: 1fr; }
       .field.full, .consent { grid-column: auto; }
-      .quiz-head { grid-template-columns: 1fr; gap: 9px; }
+      .result-box { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .result-box:last-child { border-bottom: 0; }
+      .progress-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 34px; }
       .counter { grid-row: 1; }
-      .answer { padding: 14px; }
+      .answer { grid-template-columns: 36px 1fr; padding: 12px; }
       .result-actions { display: grid; }
     }
   </style>
@@ -470,101 +540,123 @@
 <body>
   <main class="page">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">S</span><span>Selfment</span></div>
-      <div class="demo-badge">Offline-Demo · keine Datenübertragung</div>
+      <a class="logo" href="#" aria-label="Thierry Ball Selfment">
+        <span class="logo-main">Thierry<span class="dot">.</span>Ball</span>
+        <span class="logo-sub">Der Selfment®-Coach</span>
+      </a>
+      <div class="demo-note">Interaktive Demo · keine echte Datenübertragung</div>
     </header>
 
-    <div class="shell">
-      <section class="card main-card" aria-live="polite">
-        <div id="start-screen" class="fade-in">
-          <span class="eyebrow">Kostenloser 2-Minuten-Check</span>
-          <h1>Wie souverän führst du, wenn alles gleichzeitig brennt?</h1>
-          <p class="lead">Sieben typische Situationen aus dem Führungsalltag zeigen dir, welcher Führungsmodus aktuell deine Entscheidungen prägt.</p>
-          <ul class="benefits">
-            <li>7 kurze Fragen</li>
-            <li>Direkte Auswertung</li>
-            <li>Für Geschäftsführende und Führungskräfte</li>
-          </ul>
-          <button id="start-button" class="primary" type="button">Führungsprofil starten</button>
-        </div>
+    <div class="layout">
+      <section class="content" aria-live="polite">
+        <div class="content-inner">
+          <div id="start-screen" class="fade">
+            <div class="eyebrow">5 Fragen · circa 2 Minuten</div>
+            <h1>Wie lange kannst du dieses Tempo noch halten?</h1>
+            <p class="lead">Der Stress-Check zeigt dir, welche alltäglichen Muster dich dauerhaft Energie kosten – und wo du ansetzen kannst, bevor Dauerbelastung zum echten Problem wird.</p>
+            <ul class="facts">
+              <li>Keine medizinische Diagnose</li>
+              <li>Sofortige Auswertung</li>
+              <li>Für Geschäftsführer und Führungskräfte</li>
+            </ul>
+            <button id="start-button" class="primary" type="button">Stress-Check starten</button>
+          </div>
 
-        <div id="quiz-screen" class="hidden">
-          <div class="quiz-head">
-            <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
-            <div id="counter" class="counter">Frage 1 von 7</div>
-          </div>
-          <div id="question-wrap" class="fade-in">
-            <span class="eyebrow">Führungsdruck-Check</span>
-            <h2 id="question-title"></h2>
-            <div id="answers" class="answers"></div>
-          </div>
-          <div class="quiz-nav">
-            <button id="back-button" class="secondary" type="button">Zurück</button>
-          </div>
-        </div>
-
-        <div id="gate-screen" class="hidden fade-in">
-          <span class="eyebrow">Auswertung fertig</span>
-          <h2>Dein persönliches Führungsprofil ist bereit.</h2>
-          <p class="lead">Trage deine Kontaktdaten ein, um dein Ergebnis und konkrete Handlungsempfehlungen direkt freizuschalten.</p>
-          <form id="lead-form">
-            <div class="form-grid">
-              <div class="field">
-                <label for="name">Vor- und Nachname</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="email">Geschäftliche E-Mail</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
-              </div>
-              <div class="field full">
-                <label for="phone">Telefonnummer</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" required>
-              </div>
-              <label class="consent">
-                <input id="consent" type="checkbox" required>
-                <span>Ich möchte meine Auswertung erhalten und bin damit einverstanden, dass Thierry Ball oder sein Team mich zur Einordnung meiner Ergebnisse kontaktiert.</span>
-              </label>
-              <button class="primary field full" type="submit">Ergebnis jetzt freischalten</button>
+          <div id="quiz-screen" class="hidden">
+            <div class="progress-row">
+              <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+              <div id="counter" class="counter">Frage 1 von 5</div>
             </div>
-          </form>
-          <p class="form-note"><strong>Demo-Hinweis:</strong> Die Eingaben werden ausschließlich lokal in diesem Browser gespeichert und nirgendwohin gesendet. Bitte keine echten sensiblen Daten verwenden.</p>
-        </div>
+            <div id="question-wrap" class="fade">
+              <div class="eyebrow">Stress unter Kontrolle?</div>
+              <h2 id="question-title"></h2>
+              <div id="answers" class="answers"></div>
+            </div>
+            <div class="quiz-nav">
+              <button id="back-button" class="secondary" type="button">Zurück</button>
+            </div>
+          </div>
 
-        <div id="result-screen" class="hidden fade-in">
-          <div class="result-label">Dein Führungsprofil</div>
-          <h2 id="result-title"></h2>
-          <p id="result-intro" class="lead"></p>
-          <div class="result-boxes">
-            <article class="result-box">
-              <h3>Deine Stärke</h3>
-              <p id="result-strength"></p>
-            </article>
-            <article class="result-box">
-              <h3>Dein größter Hebel</h3>
-              <p id="result-lever"></p>
-            </article>
-            <article class="result-box">
-              <h3>Dein nächster Schritt</h3>
-              <p id="result-step"></p>
-            </article>
+          <div id="gate-screen" class="hidden fade">
+            <div class="eyebrow">Deine Auswertung ist fertig</div>
+            <h2>Ergebnis sofort sehen und per Mail erhalten.</h2>
+            <p class="lead">Trage deine Daten ein. Wir zeigen dein Stressprofil direkt auf dieser Seite und senden dir die Auswertung zusätzlich per E-Mail.</p>
+
+            <div class="delivery-choices" role="group" aria-label="Art der Auswertung">
+              <button id="email-choice" class="choice active" type="button" data-mode="email">
+                <strong>Nur meine Auswertung</strong>
+                <span>Ergebnis sofort sehen und zusätzlich per E-Mail erhalten.</span>
+              </button>
+              <button id="personal-choice" class="choice" type="button" data-mode="personal">
+                <strong>Mit persönlicher Einordnung</strong>
+                <span>Thierry oder sein Team darf mich zusätzlich unverbindlich kontaktieren.</span>
+              </button>
+            </div>
+
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Vor- und Nachname</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="email">E-Mail-Adresse</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div id="phone-field" class="field full">
+                  <label id="phone-label" for="phone">Telefonnummer · optional</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <label class="consent">
+                  <input id="consent" type="checkbox" required>
+                  <span id="consent-text">Ich möchte meine persönliche Auswertung erhalten und stimme der Verarbeitung meiner Angaben zu diesem Zweck zu.</span>
+                </label>
+                <button id="submit-button" class="primary field full" type="submit">Auswertung freischalten</button>
+              </div>
+            </form>
+            <p class="form-note"><strong>Demo:</strong> Es wird aktuell keine E-Mail verschickt. Die Angaben bleiben nur lokal in deinem Browser gespeichert. Bitte keine echten sensiblen Daten verwenden.</p>
           </div>
-          <div class="result-actions">
-            <button id="contact-button" class="primary" type="button">Ergebnis mit Thierry einordnen</button>
-            <button id="restart-button" class="secondary" type="button">Test neu starten</button>
+
+          <div id="result-screen" class="hidden fade">
+            <div class="result-tag">Dein persönliches Stressprofil</div>
+            <div id="mail-confirmation" class="mail-confirmation"></div>
+            <h2 id="result-title"></h2>
+            <p id="result-intro" class="lead"></p>
+            <div class="result-grid">
+              <article class="result-box">
+                <h3>Was dich stark macht</h3>
+                <p id="result-strength"></p>
+              </article>
+              <article class="result-box">
+                <h3>Dein Warnsignal</h3>
+                <p id="result-warning"></p>
+              </article>
+              <article class="result-box">
+                <h3>Dein nächster Schritt</h3>
+                <p id="result-step"></p>
+              </article>
+            </div>
+            <div class="result-actions">
+              <button id="contact-button" class="primary" type="button">Mit Thierry persönlich einordnen</button>
+              <button id="restart-button" class="secondary" type="button">Test neu starten</button>
+            </div>
+            <p class="tiny">Der Check ersetzt keine ärztliche oder psychotherapeutische Diagnose oder Behandlung. Bei starken oder anhaltenden Beschwerden sollte professionelle medizinische Hilfe in Anspruch genommen werden.</p>
           </div>
-          <p class="tiny">Diese Demo stellt keine medizinische oder psychologische Diagnose dar. Sie dient ausschließlich als konzeptioneller Prototyp für einen Marketing-Funnel.</p>
         </div>
       </section>
 
-      <aside class="card side-card">
-        <div class="side-kicker">Führung beginnt bei dir</div>
-        <h2 class="side-title">Klar bleiben, wenn der Druck steigt.</h2>
-        <p class="side-copy">Der Check übersetzt typische Alltagssituationen in ein greifbares Führungsprofil – ohne abstrakte Coaching-Sprache und ohne medizinische Bewertung.</p>
-        <div class="proof">
-          <div class="proof-item"><strong>7</strong><span>alltagsnahe Situationen</span></div>
-          <div class="proof-item"><strong>3</strong><span>mögliche Führungsprofile</span></div>
-          <div class="proof-item"><strong>100 %</strong><span>offline testbar</span></div>
+      <aside class="visual" aria-label="Selfment Leitgedanken">
+        <div class="visual-top">
+          <div class="visual-kicker">Selfment®</div>
+          <div class="visual-words">
+            <span>Raus aus</span>
+            <span>dem Autopilot.</span>
+            <span>Bei dir bleiben.</span>
+          </div>
+        </div>
+        <div class="visual-bottom">
+          <strong>Stress entsteht nicht nur durch das Außen.</strong>
+          Bewusstheit schafft Abstand zwischen Reiz und Reaktion – und damit wieder echten Handlungsspielraum.
         </div>
       </aside>
     </div>
@@ -573,91 +665,73 @@
   <script>
     const questions = [
       {
-        title: "Ein wichtiger Kunde meldet kurzfristig ein Problem. Gleichzeitig braucht dein Team mehrere Entscheidungen. Was passiert meistens?",
+        title: "Wie gut gelingt es dir, nach Feierabend gedanklich wirklich von der Arbeit wegzukommen?",
         answers: [
-          ["Ich übernehme selbst und arbeite alles nacheinander ab.", 0],
-          ["Ich priorisiere, delegiere aber nur einen Teil.", 1],
-          ["Ich verteile klare Verantwortlichkeiten und fokussiere mich auf die wichtigste Entscheidung.", 2],
-          ["Das hängt stark von der Situation ab.", 1]
+          ["Fast gar nicht – die Themen laufen im Kopf weiter.", 0],
+          ["Nur, wenn nichts Dringendes offen ist.", 1],
+          ["Meistens, aber in intensiven Phasen wird es schwierig.", 2],
+          ["In der Regel gut – ich kann bewusst abschalten.", 3]
         ]
       },
       {
-        title: "Wie häufig beschäftigt dich ein Arbeitsthema noch lange nach Feierabend?",
+        title: "Ein ungeplantes Problem landet mitten in einem vollen Arbeitstag bei dir. Was passiert meistens?",
         answers: [
-          ["Fast täglich", 0],
-          ["Mehrmals pro Woche", 1],
-          ["Gelegentlich", 1],
-          ["Selten", 2]
+          ["Ich löse es selbst und schiebe alles andere nach hinten.", 0],
+          ["Ich versuche parallel weiterzumachen und werde hektischer.", 1],
+          ["Ich priorisiere neu und hole gezielt Unterstützung.", 2],
+          ["Ich prüfe zuerst, ob es überhaupt meine Aufgabe ist.", 3]
         ]
       },
       {
-        title: "Ein Mitarbeiter trifft eine Entscheidung anders als du. Wie reagierst du meistens?",
+        title: "Wie oft verschiebst du Pausen oder Erholung, weil vorher noch etwas erledigt werden muss?",
         answers: [
-          ["Ich korrigiere sie direkt.", 0],
-          ["Ich möchte zuerst verstehen, warum.", 2],
-          ["Ich lasse sie stehen, wenn sie vertretbar ist.", 2],
-          ["Ich merke, dass mir Loslassen schwerfällt.", 1]
+          ["Eigentlich fast immer.", 0],
+          ["Mehrmals pro Woche.", 1],
+          ["Nur in echten Ausnahmen.", 2],
+          ["Selten – Erholung hat einen festen Platz.", 3]
         ]
       },
       {
-        title: "Wie stark wird dein Arbeitstag durch Nachrichten, Meetings und spontane Probleme gesteuert?",
+        title: "Wie leicht fällt es dir, Verantwortung wirklich abzugeben, ohne anschließend alles zu kontrollieren?",
         answers: [
-          ["Fast vollständig", 0],
-          ["Zu einem großen Teil", 1],
-          ["Teilweise", 1],
-          ["Nur selten", 2]
+          ["Sehr schwer – am Ende mache ich vieles lieber selbst.", 0],
+          ["Ich delegiere, kontrolliere aber eng nach.", 1],
+          ["Bei klaren Aufgaben funktioniert es gut.", 2],
+          ["Gut – Erwartungen und Entscheidungsräume sind geklärt.", 3]
         ]
       },
       {
-        title: "Bei schwierigen Entscheidungen verlässt du dich hauptsächlich auf …",
+        title: "Welcher Satz trifft deinen aktuellen Arbeitsmodus am ehesten?",
         answers: [
-          ["möglichst viele zusätzliche Informationen", 0],
-          ["Rücksprache mit anderen", 1],
-          ["Erfahrung und Intuition", 1],
-          ["eine klare Priorisierung meiner Ziele", 2]
-        ]
-      },
-      {
-        title: "Welcher Satz beschreibt deinen Führungsalltag momentan am besten?",
-        answers: [
-          ["Ohne mich bleiben zu viele Dinge liegen.", 0],
-          ["Ich habe Verantwortung verteilt, kontrolliere aber viel nach.", 1],
-          ["Mein Team arbeitet selbstständig, trotzdem bin ich häufig eingebunden.", 1],
-          ["Verantwortlichkeiten und Entscheidungen sind überwiegend klar.", 2]
-        ]
-      },
-      {
-        title: "Was würde deinen Führungsalltag aktuell am stärksten verbessern?",
-        answers: [
-          ["Mehr Klarheit bei Entscheidungen", 1],
-          ["Weniger operative Belastung", 0],
-          ["Mehr Eigenverantwortung im Team", 1],
-          ["Mehr innere Ruhe und Abstand", 2]
+          ["Ich funktioniere – aber merke, dass die Reserven kleiner werden.", 0],
+          ["Ich halte viel aus, brauche danach aber lange, um runterzukommen.", 1],
+          ["Es ist fordernd, aber ich erkenne meine Grenzen meistens rechtzeitig.", 2],
+          ["Ich kann Leistung und Erholung bewusst steuern.", 3]
         ]
       }
     ];
 
     const profiles = {
-      firefighter: {
-        title: "Der operative Feuerwehrmodus",
-        intro: "Du übernimmst Verantwortung, reagierst schnell und hältst viele Fäden persönlich zusammen. Das sichert kurzfristig Ergebnisse, macht den Führungsalltag aber stark von deiner eigenen Verfügbarkeit abhängig.",
-        strength: "Du bist auch in anspruchsvollen Situationen handlungsfähig und übernimmst Verantwortung, wenn es darauf ankommt.",
-        lever: "Nicht noch mehr leisten, sondern Verantwortlichkeiten so klar verteilen, dass Entscheidungen nicht dauerhaft bei dir landen.",
-        step: "Wähle eine wiederkehrende Entscheidung, die bisher über deinen Tisch läuft, und definiere für sie einen klaren Verantwortlichen samt Entscheidungskriterien."
+      pressure: {
+        title: "Du läufst im Dauerfeuer-Modus.",
+        intro: "Du hältst viel aus, übernimmst schnell Verantwortung und funktionierst auch dann weiter, wenn die Belastung längst hoch ist. Genau diese Stärke kann zum Risiko werden, wenn Erholung regelmäßig auf später verschoben wird.",
+        strength: "Du bist belastbar, entscheidungsfähig und übernimmst Verantwortung, wenn andere Orientierung brauchen.",
+        warning: "Du gewöhnst dich möglicherweise an einen Stresspegel, der langfristig nicht als Normalzustand gedacht ist.",
+        step: "Definiere für die kommenden sieben Tage eine feste Grenze, die nicht verhandelbar ist – etwa ein klares Arbeitsende oder eine Aufgabe, die bewusst nicht bei dir bleibt."
       },
-      performer: {
-        title: "Der kontrollierte Hochleistungsmodus",
-        intro: "Du hast Verantwortung bereits verteilt und führst strukturiert. Unter Druck sicherst du Ergebnisse jedoch häufig durch zusätzliche Kontrolle ab – und bleibst dadurch stärker im Tagesgeschäft, als du eigentlich möchtest.",
-        strength: "Du verbindest hohe Qualitätsansprüche mit Verantwortungsbewusstsein und erkennst Risiken früh.",
-        lever: "Vertrauen wird leichter, wenn Erwartungen, Entscheidungsräume und Qualitätskriterien vorab eindeutig vereinbart sind.",
-        step: "Definiere bei einer aktuellen Aufgabe nicht nur das gewünschte Ergebnis, sondern auch klar, welche Entscheidungen dein Team ohne Rücksprache treffen darf."
+      tension: {
+        title: "Du bist im angespannten Leistungsmodus.",
+        intro: "Du kannst Belastung grundsätzlich steuern, gerätst in intensiven Phasen aber schnell zurück in Kontrolle, Reaktion und Aufschub von Erholung. Dein größter Hebel liegt nicht in noch mehr Disziplin, sondern in früherem Gegensteuern.",
+        strength: "Du reflektierst deinen Arbeitsmodus und erkennst bereits, dass Leistungsfähigkeit klare Grenzen und Prioritäten braucht.",
+        warning: "Du reagierst häufig erst dann, wenn der Druck bereits deutlich spürbar ist, statt Belastung früher zu regulieren.",
+        step: "Wähle ein persönliches Frühwarnsignal – etwa hektisches Multitasking oder ständiges Kontrollieren – und lege vorher fest, welche konkrete Reaktion darauf folgt."
       },
-      sovereign: {
-        title: "Der souveräne Führungsmodus",
-        intro: "Du kannst priorisieren, Verantwortung übergeben und auch unter Druck Abstand herstellen. Dein nächster Entwicklungsschritt liegt darin, diese Haltung in besonders dynamischen oder emotionalen Situationen stabil zu halten.",
-        strength: "Du schaffst Klarheit, ohne jede Entscheidung selbst an dich zu ziehen, und gibst deinem Team echten Handlungsspielraum.",
-        lever: "Souveränität wird besonders wertvoll, wenn sie nicht nur im normalen Alltag, sondern auch in Ausnahmesituationen verlässlich abrufbar bleibt.",
-        step: "Beobachte in der nächsten Drucksituation bewusst deinen ersten Impuls und entscheide erst danach, ob Eingreifen, Delegieren oder bewusstes Abwarten sinnvoller ist."
+      stable: {
+        title: "Du führst dich überwiegend stabil durch Druckphasen.",
+        intro: "Du kannst priorisieren, Abstand herstellen und Verantwortung abgeben. Das schützt deine Energie. Entscheidend ist, diese Selbstführung auch dann stabil zu halten, wenn mehrere Belastungen gleichzeitig auftreten.",
+        strength: "Du trennst Dringlichkeit von echter Verantwortung und schaffst bewusst Raum zwischen äußerem Druck und deiner Reaktion.",
+        warning: "Auch ein stabiler Modus kann kippen, wenn Ausnahmen über längere Zeit zur neuen Normalität werden.",
+        step: "Notiere dir, welche zwei Gewohnheiten deine Stabilität aktuell am stärksten schützen, und blocke sie genauso verbindlich wie einen wichtigen Geschäftstermin."
       }
     };
 
@@ -673,15 +747,21 @@
     const progressBar = document.getElementById("progress-bar");
     const counter = document.getElementById("counter");
     const backButton = document.getElementById("back-button");
+    const phone = document.getElementById("phone");
+    const phoneLabel = document.getElementById("phone-label");
+    const consentText = document.getElementById("consent-text");
 
     let currentQuestion = 0;
     let selectedAnswers = [];
+    let deliveryMode = "email";
 
     function showScreen(name) {
       Object.entries(screens).forEach(([key, node]) => node.classList.toggle("hidden", key !== name));
-      screens[name].classList.remove("fade-in");
-      void screens[name].offsetWidth;
-      screens[name].classList.add("fade-in");
+      const active = screens[name];
+      active.classList.remove("fade");
+      void active.offsetWidth;
+      active.classList.add("fade");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderQuestion() {
@@ -703,9 +783,9 @@
       });
 
       const wrap = document.getElementById("question-wrap");
-      wrap.classList.remove("fade-in");
+      wrap.classList.remove("fade");
       void wrap.offsetWidth;
-      wrap.classList.add("fade-in");
+      wrap.classList.add("fade");
     }
 
     function selectAnswer(score, text) {
@@ -718,20 +798,37 @@
       }
     }
 
-    function calculateProfile() {
-      const score = selectedAnswers.reduce((sum, answer) => sum + (answer?.score ?? 0), 0);
-      if (score <= 5) return { key: "firefighter", score };
-      if (score <= 9) return { key: "performer", score };
-      return { key: "sovereign", score };
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      document.querySelectorAll(".choice").forEach(button => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+
+      const personal = mode === "personal";
+      phone.required = personal;
+      phoneLabel.textContent = personal ? "Telefonnummer" : "Telefonnummer · optional";
+      consentText.textContent = personal
+        ? "Ich möchte meine Auswertung erhalten und bin damit einverstanden, dass Thierry Ball oder sein Team mich zur unverbindlichen Einordnung telefonisch kontaktiert."
+        : "Ich möchte meine persönliche Auswertung erhalten und stimme der Verarbeitung meiner Angaben zu diesem Zweck zu.";
     }
 
-    function renderResult(profileKey) {
+    function calculateProfile() {
+      const score = selectedAnswers.reduce((sum, answer) => sum + (answer?.score ?? 0), 0);
+      if (score <= 5) return { key: "pressure", score };
+      if (score <= 10) return { key: "tension", score };
+      return { key: "stable", score };
+    }
+
+    function renderResult(profileKey, email) {
       const profile = profiles[profileKey];
       document.getElementById("result-title").textContent = profile.title;
       document.getElementById("result-intro").textContent = profile.intro;
       document.getElementById("result-strength").textContent = profile.strength;
-      document.getElementById("result-lever").textContent = profile.lever;
+      document.getElementById("result-warning").textContent = profile.warning;
       document.getElementById("result-step").textContent = profile.step;
+      document.getElementById("mail-confirmation").textContent = deliveryMode === "personal"
+        ? `Demo: Die Auswertung würde jetzt an ${email} gesendet. Thierry oder sein Team dürfte dich zusätzlich zur Einordnung kontaktieren.`
+        : `Demo: Die Auswertung würde jetzt an ${email} gesendet. Dein Ergebnis siehst du zusätzlich sofort hier.`;
       showScreen("result");
     }
 
@@ -749,6 +846,9 @@
       }
     });
 
+    document.getElementById("email-choice").addEventListener("click", () => setDeliveryMode("email"));
+    document.getElementById("personal-choice").addEventListener("click", () => setDeliveryMode("personal"));
+
     document.getElementById("lead-form").addEventListener("submit", event => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
@@ -757,25 +857,27 @@
         name: formData.get("name"),
         email: formData.get("email"),
         phone: formData.get("phone"),
+        deliveryMode,
         profile: result.key,
         score: result.score,
         answers: selectedAnswers,
         createdAt: new Date().toISOString()
       };
-      localStorage.setItem("selfmentDemoLead", JSON.stringify(demoRecord));
-      renderResult(result.key);
+      localStorage.setItem("selfmentStressDemoLead", JSON.stringify(demoRecord));
+      renderResult(result.key, String(formData.get("email")));
     });
 
     document.getElementById("restart-button").addEventListener("click", () => {
-      localStorage.removeItem("selfmentDemoLead");
+      localStorage.removeItem("selfmentStressDemoLead");
       document.getElementById("lead-form").reset();
+      setDeliveryMode("email");
       currentQuestion = 0;
       selectedAnswers = [];
       showScreen("start");
     });
 
     document.getElementById("contact-button").addEventListener("click", () => {
-      alert("Demo: Hier würde später die Terminbuchung oder Kontaktanfrage geöffnet werden.");
+      alert("Demo: Hier würde später Thierrys Terminbuchung oder eine persönliche Kontaktanfrage geöffnet werden.");
     });
   </script>
 </body>
